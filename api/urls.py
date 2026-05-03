@@ -5,6 +5,7 @@ from .views import CustomTokenObtainPairView, CustomTokenRefreshView, HelloWorld
 from .views import PlanEventCreateAPIView, PlanEventListAPIView, PlanEventUpdateAPIView
 from . import views
 from .views import CustomTokenObtainPairView, CustomTokenRefreshView, HelloWorldView,add_fnf,FriendListView, FriendList
+from .search_view import SearchBlogView
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path, include
@@ -13,6 +14,8 @@ urlpatterns=[
     path('orm', MyAPIView.as_view(), name='MyAPIView'),
     path('changepass', ChangePass.as_view(), name='changepass'),
     path('login', login_api.as_view(), name='login'),
+    path('login_api/',
+     login_api.as_view(), name='login_api'),  # Alias for frontend compatibility
     path('log', UserLogin.as_view(), name='log'),
     path('sign', sign.as_view(), name='sign'),
     path('add_overseer', _sign.as_view(), name='add_overseer'),
@@ -23,9 +26,12 @@ urlpatterns=[
     path('token/refresh/', CustomTokenRefreshView.as_view(), name='token_refresh'),
     path('hello/', HelloWorldView.as_view(), name='hello_world'),
     path('friends', views.FriendList.as_view(), name='friend-list'),
-    path('overseerlist', views.OverseerList.as_view(), name='overseerlist'),
-    path('friend', views.friends, name='friend'),
     path('findfriend', views.FindFriend.as_view(), name='findfriend'),
+    # Improved friend endpoints
+    path('friends/optimized', views.OptimizedFriendListView.as_view(), name='optimized_friend_list'),
+    path('findfriend/optimized', views.OptimizedFindFriendsView.as_view(), name='optimized_find_friends'),
+    path('friends/mutual', views.FriendMutualView.as_view(), name='mutual_friends'),
+    path('friends/suggestions', views.FriendSuggestionsView.as_view(), name='friend_suggestions'),
     path('add_fnf', add_fnf.as_view(), name='add_fnf'),
     path('update_fnf', views.update_fnf.as_view(), name='update_fnf'),
     path('profile/<username>', Profile.as_view(), name='profile'),
@@ -81,6 +87,7 @@ urlpatterns=[
     path('handletripmember', views.HandleTripmember.as_view(), name='handletripmember'),
     path('medtime', views.MedTime.as_view(), name='medtime'),
     path('search', views.Search.as_view(), name='search'),
+    path('search/', SearchBlogView.as_view(), name='search-blog'),
     path('searchfnd', views.Searchfnd.as_view(), name='searchfnd'),
     path('deletegroup', views.DeleteGroup.as_view(), name='DeleteGroup'),
     path('doverseer', views.OverseerDelete.as_view(), name='doverseer'),

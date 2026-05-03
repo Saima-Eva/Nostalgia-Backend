@@ -57,7 +57,11 @@ MIDDLEWARE = [
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework.authentication.SessionAuthentication',
         'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.AllowAny',
     ),
 }
 
@@ -84,7 +88,7 @@ TEMPLATES = [
     },
 ]
 AUTHENTICATION_BACKENDS = [
-    # 'api.backends.UserBackend',
+    'api.backends.UserBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]
 
@@ -95,13 +99,6 @@ WSGI_APPLICATION = "nostalgia.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
-# DATABASES = {
-#     "default": {
-#         "ENGINE": "django.db.backends.sqlite3",
-#         "NAME": BASE_DIR / "db.sqlite3",
-#     }
-# }
-
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -111,7 +108,6 @@ DATABASES = {
         'HOST': 'localhost',    # Or your MySQL host address
         'PORT': '3306',         # Or your MySQL port
     }
-
 }
 
 

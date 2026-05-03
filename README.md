@@ -222,13 +222,3 @@ The API follows RESTful principles and uses JWT for authentication. Key endpoint
 
 For detailed API documentation, see the API endpoints configuration in `api/urls.py`
 
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
-**Project Version**: 1.0.0
-**Last Updated**: February 2026
-
-For questions or support, please contact the development team.

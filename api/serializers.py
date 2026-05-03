@@ -5,11 +5,19 @@ from api.models import Friend, Chat, Medication, Medicine, Blog, GroupPost, Indi
 from api.models import Friend, Chat, Medication, Medicine, Blog, GroupPost #, IndividualPost, Group, GroupMember, Division, District, PlanTrip, Agency, Guide, TripMember, Upvote, Comment, Reply, PlanEvent, JoinEvent,Walk
 #duplicate it for Oversee
 class UserSerializer(serializers.ModelSerializer):
+    p_image_url = serializers.SerializerMethodField()
+
     class Meta:
         model = Owner  # Setting it to Owner, as both Owner and Overseer inherit from User
-        fields = ['id', 'username', 'password', 'email', 'first_name', 'last_name','gender', 'phone', 'dob', 'address','p_image', 'nid', 'thana']
-        #fields = ['id', 'username', 'password', 'email', 'first_name', 'last_name', 'phone',  'address']
+        fields = ['id', 'username', 'password', 'email', 'first_name', 'last_name','gender', 'phone', 'dob', 'address', 'p_image', 'p_image_url', 'nid', 'thana']
         extra_kwargs = {'password': {'write_only': True}}
+
+    def get_p_image_url(self, obj):
+        """Convert ImageField to absolute URL"""
+        if obj.p_image:
+            # Return the relative URL from the ImageField
+            return obj.p_image.url
+        return None
 
     def create(self, validated_data):
         #svalidated_data['password'] = make_password(validated_data['password'])

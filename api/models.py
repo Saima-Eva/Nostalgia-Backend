@@ -88,8 +88,9 @@ class Owner(User):
         verbose_name_plural = _('Owners')
 
     def save(self, *args, **kwargs):
-        # Update other common fields
-        self.password = make_password(self.password)
+        # Only hash password if it's not already hashed
+        if not self.password.startswith('pbkdf2_sha256$'):
+            self.password = make_password(self.password)
         super().save(*args, **kwargs)
 
 
@@ -110,8 +111,9 @@ class Overseer(User):
         verbose_name_plural = _('Overseers')
 
     def save(self, *args, **kwargs):
-        # Update other common fields
-        self.password = make_password(self.password)
+        # Only hash password if it's not already hashed
+        if not self.password.startswith('pbkdf2_sha256$'):
+            self.password = make_password(self.password)
         super().save(*args, **kwargs)
 class Verified(models.Model):
     verified = models.BooleanField(default=False)
